@@ -1,0 +1,5 @@
+# Four anchoring holes. Wide chamfer reveals the team colour in grazing light.
+plate = cyl(.385,.10,segs=12) | bevel(top_rim,.03) | cut(cyl(.025,.20,segs=8), at=[(.27,0,0),(-.27,0,0),(0,.27,0),(0,-.27,0)])
+collar = pipe(.384,.302,.084,segs=16) | bevel(top_rim,.014)
+arrow = extrude2d([(-.29,.16),(0,-.14),(.29,.16),(.29,.018),(0,-.26),(-.29,.018)],0,.03)
+can = revolve([(.08,0),(.11,.03),(.11,.07),(.092,.08),(.092,.27),(.107,.285),(.107,.32),(.08,.34)],segs=10)

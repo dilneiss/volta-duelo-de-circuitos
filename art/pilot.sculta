@@ -1,0 +1,16 @@
+# VOLTA / chassis, scale 1 metre to 1 tile. Z up, minus Y forward.
+def hull(w,l,offset=0) = [(-w*0.61,-l+offset), (w*0.61,-l+offset), (w,-l*0.50+offset), (w,l*0.53+offset), (w*0.59,l+offset), (-w*0.59,l+offset), (-w,l*0.53+offset), (-w,-l*0.50+offset)]
+# The nose of the cowl extends over the lens
+cowl = loft([(0.018,hull(.182,.209,-.006)),(.088,hull(.18,.208,-.003)),(.152,hull(.134,.162,.002)),(.174,hull(.084,.107,.012))],segs=12)
+lens = loft([(-.099,hull(.131,.166,-.022)),(-.067,hull(.175,.191,-.019)),(.004,hull(.182,.2,-.018)),(.061,hull(.164,.175,-.013))],segs=12)
+jaw = loft([(-.161,hull(.108,.151,-.032)),(-.133,hull(.147,.184,-.011)),(-.075,hull(.166,.179,-.013))],segs=10)
+armour = loft([(-.149,hull(.116,.106,0)),(-.059,hull(.171,.141,-.015)),(.061,hull(.212,.146,-.013)),(.116,hull(.135,.117,.004))],segs=8)
+wing = loft([(-.075,hull(.115,.112,-.011)),(.019,hull(.111,.132,-.003)),(.083,hull(.082,.096,.012))],segs=8)
+boot = loft([(0,hull(.098,.158,-.047)),(.068,hull(.097,.15,-.055)),(.107,hull(.077,.124,-.03)),(.156,hull(.077,.077,.007))],segs=8)
+calf = loft([(-.11,hull(.076,.085,-.003)),(.053,hull(.101,.103,-.008)),(.115,hull(.080,.092,.016))],segs=8)
+receiver = box(.112,.335,.134) | bevel(all,.022) | cut(box(.17,.028,.046),at=[(0,-.09,.044),(0,-.048,.044),(0,-.006,.044)])
+coupler = pipe(.077,.046,.068,segs=12) | bevel(top_rim,.006)
+# Small attachment fittings can be scaled by the rig
+panel = box(1,1,1) | bevel(all,.125)
+chunk = box(1,1,1) | bevel(all,.24)
+blade = extrude2d([(-.5,-.5),(.5,-.35),(.5,.15),(-.5,.5)],-.5,.5) | bevel(all,.072)
