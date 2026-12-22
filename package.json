@@ -5,6 +5,7 @@
  "type": "module",
  "scripts": {
   "start": "node tools/serve.mjs",
+  "dev": "node tools/serve.mjs",
   "test": "node --test test/*.test.js",
   "build": "node tools/build.mjs"
  },
